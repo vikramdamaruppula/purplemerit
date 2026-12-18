@@ -1,0 +1,148 @@
+/* ==========================================================================
+ * Global Typography System
+ * Headings, paragraphs, labels, and font preset bindings matching Figma
+ * ========================================================================== */
+
+:root {
+  --font-active-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+[data-font="geist"] {
+  --font-active-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-font="figtree"] {
+  --font-active-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-font="dm-sans"] {
+  --font-active-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-font="urbanist"] {
+  --font-active-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-active-sans);
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.5;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Semantic Heading Defaults */
+  h1 {
+    font-size: 1.625rem; /* 26px */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--color-text-primary);
+  }
+
+  h2 {
+    font-size: 1.0625rem; /* 17px */
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+  }
+
+  h3 {
+    font-size: 1rem; /* 16px */
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+  }
+
+  h4 {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--color-text-primary);
+  }
+
+  /* Paragraph Defaults */
+  p {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+}
+
+/* Reusable Typography Utility Classes */
+.heading-display {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem); /* 28px -> 36px (C0 Hero) */
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.heading-page {
+  font-size: 1.625rem; /* 26px (Bookings, Availability, Here's your website) */
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+
+.heading-section {
+  font-size: 1.0625rem; /* 17px (Weekly hours, Make it yours) */
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.heading-card {
+  font-size: 0.9375rem; /* 15px (Card & Modal titles) */
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.label-micro {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.text-body {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.text-subtitle {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.text-caption {
+  font-size: 0.75rem; /* 12px */
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.text-kpi {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}

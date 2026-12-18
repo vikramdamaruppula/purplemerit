@@ -1,0 +1,127 @@
+/* ==========================================================================
+ * Design System Color Tokens
+ * Source: Figma "Assignment" (Creator Registration & Login + Creators.app Bookings)
+ * Note: Hex values are sampled from rendered Figma canvas frames
+ *       (3g Preview + Customize, C0 Bookings, C25 Availability, C27 Modal, C48 Calls, 01 Auth).
+ * ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+   * 1. Brand & Accent Presets (3g "Make it yours" Color Swatches)
+   * ------------------------------------------------------------------------ */
+  --color-brand-purple: #592eff;
+  --color-brand-purple-hover: #4828c3;
+  --color-brand-purple-deep: #322072;
+
+  --color-brand-charcoal: #18171d;
+  --color-brand-charcoal-pure: #000100;
+
+  --color-brand-orange: #ff4d00;
+  --color-brand-red: #e9281f;
+
+  /* Active creator accent (defaults to Purple from Screen 3g) */
+  --color-brand-primary: var(--color-brand-purple);
+  --color-brand-primary-hover: var(--color-brand-purple-hover);
+  --color-brand-primary-foreground: #ffffff;
+
+  /* ------------------------------------------------------------------------
+   * 2. Base Surfaces & Backgrounds
+   * ------------------------------------------------------------------------ */
+  --color-bg-page: #ffffff;
+  --color-bg-surface: #ffffff;
+  --color-bg-sidebar: #f5f6f9;
+  --color-bg-nav-active: #f0eeeb;
+  --color-bg-subtle: #fafaf8;
+  --color-bg-stat-inner: #f7f7f9;
+  --color-bg-muted: #f1f0ec;
+  --color-bg-placeholder: #d0cecb;
+  --color-bg-hero-dark: #18171d;
+  --color-bg-dark-pill: #2e2d34;
+  --color-bg-range-selected: #e2e0e6;
+  --color-bg-media-overlay: rgba(83, 82, 81, 0.85);
+  --color-bg-modal-backdrop: rgba(24, 23, 29, 0.45);
+
+  /* ------------------------------------------------------------------------
+   * 3. Typography & Foreground Colors
+   * ------------------------------------------------------------------------ */
+  --color-text-primary: #18171d;
+  --color-text-strong: #000100;
+  --color-text-secondary: #535251;
+  --color-text-muted: #87858b;
+  --color-text-disabled: #a1a1a1;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: #b4b4b6;
+
+  /* ------------------------------------------------------------------------
+   * 4. Borders & Dividers
+   * ------------------------------------------------------------------------ */
+  --color-border-subtle: #e6e4e8;
+  --color-border-muted: #e4e3e0;
+  --color-border-surface: #f2f3f6;
+  --color-border-strong: #18171d;
+  --color-border-dark-subtle: #2e2d34;
+
+  /* ------------------------------------------------------------------------
+   * 5. Semantic, Badge & Status Colors
+   * ------------------------------------------------------------------------ */
+  /* Error / Notification Badge (01 Fallback States & C0/C48 Sidebar Badge) */
+  --color-error: #e5484d;
+  --color-error-strong: #e9281f;
+  --color-error-text: #e67672;
+  --color-error-border: #e8827f;
+  --color-error-bg: #fefbfb;
+  --color-error-surface: #fae0df;
+
+  /* Warning / Countdown Banner (C27 & C48 "Respond in 22h") */
+  --color-warning-bg: #fff4e5;
+  --color-warning-text: #c28a44;
+  --color-warning-icon: #c99656;
+
+  /* Success / Live / Trend (C48 "+12 from last week" & "Starts in 8 min") */
+  --color-success: #078348;
+  --color-success-hover: #2e9260;
+  --color-success-dark: #16442d;
+  --color-success-bg: #ecfdf3;
+
+  /* Lavender Stat Icon Badge (C48 KPI Cards) */
+  --color-badge-lavender-bg: #efeaf8;
+  --color-badge-lavender-icon: #6b4ce6;
+
+  /* ------------------------------------------------------------------------
+   * 6. Gradients (3g "UPCOMING EVENT" Card)
+   * ------------------------------------------------------------------------ */
+  --gradient-upcoming-event: linear-gradient(
+    135deg,
+    #592eff 0%,
+    #4828c3 35%,
+    #322072 70%,
+    #1f192f 100%
+  );
+
+  /* ------------------------------------------------------------------------
+   * 7. Core App Aliases
+   * ------------------------------------------------------------------------ */
+  --background: var(--color-bg-page);
+  --foreground: var(--color-text-primary);
+}
+
+/* Creator Website Accent Theme Variants (Screen 3g Swatches) */
+[data-accent="purple"] {
+  --color-brand-primary: var(--color-brand-purple);
+  --color-brand-primary-hover: var(--color-brand-purple-hover);
+}
+
+[data-accent="charcoal"] {
+  --color-brand-primary: var(--color-brand-charcoal);
+  --color-brand-primary-hover: var(--color-brand-charcoal-pure);
+}
+
+[data-accent="orange"] {
+  --color-brand-primary: var(--color-brand-orange);
+  --color-brand-primary-hover: #e04300;
+}
+
+[data-accent="red"] {
+  --color-brand-primary: var(--color-brand-red);
+  --color-brand-primary-hover: #cc221a;
+}
