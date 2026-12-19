@@ -21,6 +21,7 @@ export {
   Home as HomeIcon,
   Image as ImageIcon,
   Link2 as LinkIcon,
+  LogOut as LogOutIcon,
   Mail as MailIcon,
   Menu as MenuIcon,
   MessageSquare as MessageIcon,

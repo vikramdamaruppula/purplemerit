@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   Button,
   Calendar,
@@ -86,35 +86,27 @@ export function UnavailableDaysModal({
   }).format(new Date(year, month, 1));
 
   // Existing unavailable entries for the currently viewed month/year
-  const monthUnavailableEntries = useMemo(
-    () =>
-      existingUnavailable.filter(
-        (item) => item.year === year && item.month === month,
-      ),
-    [existingUnavailable, year, month],
+  const monthUnavailableEntries = existingUnavailable.filter(
+    (item) => item.year === year && item.month === month,
   );
 
   // Past days (1-11 in Oct 2026) + any days already marked unavailable in this month
-  const disabledDays = useMemo(() => {
-    const set = new Set<number>();
-    if (year === DEFAULT_YEAR && month === DEFAULT_MONTH) {
-      for (let d = 1; d <= 11; d++) set.add(d);
+  const disabledDaySet = new Set<number>();
+  if (year === DEFAULT_YEAR && month === DEFAULT_MONTH) {
+    for (let d = 1; d <= 11; d++) disabledDaySet.add(d);
+  }
+  for (const entry of monthUnavailableEntries) {
+    for (let d = entry.startDay; d <= entry.endDay; d++) {
+      disabledDaySet.add(d);
     }
-    for (const entry of monthUnavailableEntries) {
-      for (let d = entry.startDay; d <= entry.endDay; d++) {
-        set.add(d);
-      }
-    }
-    return Array.from(set).sort((a, b) => a - b);
-  }, [year, month, monthUnavailableEntries]);
-
-  const disabledSet = useMemo(() => new Set(disabledDays), [disabledDays]);
+  }
+  const disabledDays = Array.from(disabledDaySet).sort((a, b) => a - b);
 
   const [range, setRange] = useState<CalendarRange | null>(() =>
-    getDefaultRangeForMonth(DEFAULT_YEAR, DEFAULT_MONTH, disabledSet),
+    getDefaultRangeForMonth(DEFAULT_YEAR, DEFAULT_MONTH, new Set(disabledDays)),
   );
 
-  const footnoteText = useMemo(() => {
+  const footnoteText = (() => {
     if (monthUnavailableEntries.length === 0) return undefined;
     const parts = monthUnavailableEntries.map((entry) => {
       const rangeStr =
@@ -124,9 +116,9 @@ export function UnavailableDaysModal({
       return `${rangeStr} is already unavailable (${entry.title})`;
     });
     return parts.join(" · ");
-  }, [monthUnavailableEntries, monthDisplayShort]);
+  })();
 
-  const overlappingCalls = useMemo(() => {
+  const overlappingCalls = (() => {
     if (!range) return [];
     return upcomingCalls.filter((call) => {
       const callYear = call.year ?? DEFAULT_YEAR;
@@ -139,7 +131,7 @@ export function UnavailableDaysModal({
         callDay <= range.end
       );
     });
-  }, [upcomingCalls, year, month, range]);
+  })();
 
   const switchMonth = (delta: number) => {
     const next = new Date(year, month + delta, 1);
@@ -162,14 +154,14 @@ export function UnavailableDaysModal({
     setRange(getDefaultRangeForMonth(nextYear, nextMonth, nextDisabled));
   };
 
-  const summaryLabel = useMemo(() => {
+  const summaryLabel = (() => {
     if (!range) return "Select dates on the calendar";
     const dayCount = range.end - range.start + 1;
     if (dayCount === 1) {
       return `${formatSingleDay(year, month, range.start)} · 1 day unavailable`;
     }
     return `${formatSingleDay(year, month, range.start)} – ${formatSingleDay(year, month, range.end)} · ${dayCount} days unavailable`;
-  }, [year, month, range]);
+  })();
 
   const canPrevMonth =
     year > DEFAULT_YEAR || (year === DEFAULT_YEAR && month > DEFAULT_MONTH);
@@ -179,7 +171,7 @@ export function UnavailableDaysModal({
     Array.from(
       { length: (range?.end ?? 0) - (range?.start ?? 0) + 1 },
       (_, idx) => (range?.start ?? 0) + idx,
-    ).every((d) => !disabledSet.has(d));
+    ).every((d) => !disabledDaySet.has(d));
 
   return (
     <Modal

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { WebsiteCustomizer } from "@/components/features";
+import { completeAuthOnboarding } from "@/lib/auth-session";
 import { useCreatorProfile } from "@/lib/creator-profile";
 import type { AccentThemeId, FontPresetId } from "@/types/theme";
 
@@ -29,8 +30,14 @@ export default function WebsiteOnboardingPage() {
           profile={profile}
           onChangeAccent={setAccent}
           onChangeFont={setFont}
-          onComplete={() => router.push("/bookings")}
-          onSkip={() => router.push("/studio")}
+          onComplete={() => {
+            completeAuthOnboarding();
+            router.push("/bookings");
+          }}
+          onSkip={() => {
+            completeAuthOnboarding();
+            router.push("/studio");
+          }}
         />
       </div>
     </div>

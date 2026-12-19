@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LandingHero, ProfileCompletionCard } from "@/components/features";
 import { LandingHeader } from "@/components/layout";
+import { advanceAuthOnboarding } from "@/lib/auth-session";
 import { loadCreatorProfile, saveCreatorProfile } from "@/lib/creator-profile";
 
 export default function ProfileOnboardingPage() {
@@ -34,6 +35,7 @@ export default function ProfileOnboardingPage() {
                 ...existing,
                 ...payload,
               });
+              advanceAuthOnboarding();
               router.push("/onboarding/website");
             }}
           />

@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { endAuthSession } from "@/lib/auth-session";
 import { useCreatorProfile } from "@/lib/creator-profile";
 import {
   AnalyticsIcon,
@@ -16,6 +17,7 @@ import {
   HandshakeIcon,
   HomeIcon,
   ImageIcon,
+  LogOutIcon,
   MessageIcon,
   WalletIcon,
 } from "@/components/ui";
@@ -252,12 +254,8 @@ export function AppSidebar({
         </nav>
       </div>
 
-      {/* Bottom Profile Switcher */}
-      <button
-        type="button"
-        className="mt-4 flex w-full items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-border-subtle bg-surface px-2.5 py-2 text-left shadow-[var(--shadow-xs)] transition-colors hover:border-text-muted cursor-pointer"
-      >
-        <span className="flex min-w-0 items-center gap-2.5">
+      <div className="mt-4 flex flex-col gap-2">
+        <div className="flex min-w-0 items-center gap-2.5 rounded-[var(--radius-lg)] border border-border-subtle bg-surface px-2.5 py-2 shadow-[var(--shadow-xs)]">
           <Avatar initials="KD" size="md" tone="dark" />
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-xs font-semibold text-text-primary">
@@ -267,9 +265,20 @@ export function AppSidebar({
               karinadang.design@gmail.com
             </span>
           </span>
-        </span>
-        <ChevronsUpDownIcon className="h-3.5 w-3.5 shrink-0 text-text-muted" />
-      </button>
+          <ChevronsUpDownIcon className="ml-auto h-3.5 w-3.5 shrink-0 text-text-muted" />
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            endAuthSession();
+            router.replace("/");
+          }}
+          className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[13px] text-text-secondary transition-colors hover:bg-surface/60 hover:text-text-primary cursor-pointer"
+        >
+          <LogOutIcon className="h-4 w-4" />
+          Log out
+        </button>
+      </div>
     </aside>
   );
 }

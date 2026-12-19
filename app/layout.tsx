@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Figtree, Geist, Geist_Mono, Urbanist } from "next/font/google";
+import { RouteGuard } from "@/components/auth/RouteGuard";
 import "../styles/colors.css";
 import "../styles/tokens.css";
 import "../styles/typography.css";
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${figtree.variable} ${dmSans.variable} ${urbanist.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+        <RouteGuard>{children}</RouteGuard>
       </body>
     </html>
   );

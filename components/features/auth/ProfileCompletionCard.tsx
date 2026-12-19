@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import {
   AlertTriangleIcon,
   Button,
@@ -120,9 +120,10 @@ export function ProfileCompletionCard({
     .toLowerCase()
     .replace(/[^a-z0-9._-]/g, "");
 
-  const usernameSuggestions = useMemo(
-    () => buildUsernameSuggestions(firstName, lastName, sanitizedUsername),
-    [firstName, lastName, sanitizedUsername],
+  const usernameSuggestions = buildUsernameSuggestions(
+    firstName,
+    lastName,
+    sanitizedUsername,
   );
 
   const hasFieldsFilled =

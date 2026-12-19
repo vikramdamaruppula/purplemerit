@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   Button,
   Callout,
@@ -325,25 +325,18 @@ export function WeeklyHoursEditor({
     setCopySourceDay(day);
   };
 
-  const copySourceItem = useMemo(
-    () => schedule.find((item) => item.day === copySourceDay) ?? null,
-    [schedule, copySourceDay],
-  );
+  const copySourceItem = schedule.find((item) => item.day === copySourceDay) ?? null;
 
-  const matchingDays = useMemo(() => {
+  const matchingDays = (() => {
     if (!copySourceItem) return [];
     return schedule
       .filter((item) => item.day !== copySourceItem.day && slotsMatch(copySourceItem, item))
       .map((item) => item.day);
-  }, [schedule, copySourceItem]);
+  })();
 
-  const selectedCopyDays = useMemo(
-    () =>
-      schedule
-        .filter((item) => item.day !== copySourceDay && copyTargets[item.day])
-        .map((item) => item.day),
-    [schedule, copySourceDay, copyTargets],
-  );
+  const selectedCopyDays = schedule
+    .filter((item) => item.day !== copySourceDay && copyTargets[item.day])
+    .map((item) => item.day);
 
   const handleApplyCopy = () => {
     if (!copySourceItem || selectedCopyDays.length === 0) return;

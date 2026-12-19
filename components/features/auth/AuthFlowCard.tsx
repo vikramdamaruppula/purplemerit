@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { startAuthSession } from "@/lib/auth-session";
 import {
   isKnownAccountEmail,
   loadCreatorProfile,
@@ -93,21 +94,19 @@ export function AuthFlowCard({
     if (isRedirecting) return;
     setIsRedirecting(true);
 
+    const nextPath =
+      resolvedIntent === "signup" ||
+      (method === "mobile" && !loadCreatorProfile()?.username)
+        ? "/onboarding/profile"
+        : "/studio";
+    const onboardingStage =
+      nextPath === "/onboarding/profile" ? "profile" : null;
+    startAuthSession(nextPath, onboardingStage);
     updateCreatorIdentifier(
       method === "email" ? { email: identifier } : { mobile: identifier },
     );
     onComplete?.({ identifier, intent: resolvedIntent });
-
-    if (resolvedIntent === "signin") {
-      if (method === "mobile" && !loadCreatorProfile()?.username) {
-        router.push("/onboarding/profile");
-        return;
-      }
-      router.push("/studio");
-      return;
-    }
-
-    router.push("/onboarding/profile");
+    router.push(nextPath);
   };
 
   const handleSocialAuth = (provider: "google" | "apple") => {
