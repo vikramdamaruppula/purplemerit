@@ -4,18 +4,24 @@ import {
   Button,
   CalendarIcon,
   Card,
+  CheckIcon,
   VideoIcon,
 } from "@/components/ui";
+import { cn } from "@/lib/cn";
 
 export interface BookingsIntroHeroProps {
+  setupComplete?: boolean;
   onSetupBookings?: () => void;
   onSetHours?: () => void;
 }
 
 export function BookingsIntroHero({
+  setupComplete = false,
   onSetupBookings,
   onSetHours,
 }: BookingsIntroHeroProps) {
+  const completedSteps = setupComplete ? 1 : 0;
+
   return (
     <div className="flex flex-col gap-5">
       {/* Dark Hero Card matching C0 (alt) */}
@@ -52,10 +58,12 @@ export function BookingsIntroHero({
               onClick={onSetupBookings}
               className="mt-1"
             >
-              Set up bookings
+              {setupComplete ? "Manage hours & prices" : "Set up bookings"}
             </Button>
             <span className="text-[11px] text-text-on-dark-muted">
-              Takes about 3 minutes. Nothing goes live until you share your link.
+              {setupComplete
+                ? "Your hours & prices are saved. Edit availability anytime or manage requests in Bookings."
+                : "Takes about 3 minutes. Nothing goes live until you share your link."}
             </span>
           </div>
 
@@ -101,30 +109,47 @@ export function BookingsIntroHero({
           <span className="label-micro">GET STARTED · 2 STEPS + 2 OPTIONAL</span>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1" aria-hidden="true">
-              <span className="h-1 w-3 rounded-full bg-surface-placeholder" />
+              <span
+                className={cn(
+                  "h-1 w-3 rounded-full transition-colors",
+                  setupComplete ? "bg-surface-dark" : "bg-surface-placeholder",
+                )}
+              />
               <span className="h-1 w-3 rounded-full bg-surface-placeholder" />
             </div>
-            <span className="text-[11px] text-text-muted">0 of 2 done</span>
+            <span className="text-[11px] text-text-muted">
+              {completedSteps} of 2 done
+            </span>
           </div>
         </div>
         <div className="grid grid-cols-1 divide-y divide-border-surface md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="flex flex-col items-start gap-2.5 p-5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-[var(--radius-xs)] bg-surface-muted text-xs font-semibold text-text-primary">
-              1
+            <span
+              className={cn(
+                "flex h-6 w-6 items-center justify-center rounded-[var(--radius-xs)] text-xs font-semibold",
+                setupComplete
+                  ? "bg-surface-dark text-text-on-dark"
+                  : "bg-surface-muted text-text-primary",
+              )}
+            >
+              {setupComplete ? <CheckIcon className="h-3.5 w-3.5" /> : "1"}
             </span>
-            <h3 className="heading-card">Set your hours &amp; prices</h3>
+            <div className="flex items-center gap-2">
+              <h3 className="heading-card">Set your hours &amp; prices</h3>
+              {setupComplete && <Badge variant="success">Done</Badge>}
+            </div>
             <p className="text-subtitle">
               Pick when people can book you and what each call costs — all on
               one page.
             </p>
             <Button
-              variant="primary"
+              variant={setupComplete ? "secondary" : "primary"}
               size="sm"
               leftIcon={<CalendarIcon className="h-3.5 w-3.5" />}
               onClick={onSetHours}
               className="mt-1"
             >
-              Set hours &amp; prices
+              {setupComplete ? "Edit hours & prices" : "Set hours & prices"}
             </Button>
           </div>
 

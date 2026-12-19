@@ -50,7 +50,9 @@ export function AvailabilityWorkspace() {
 
   const [isDirty, setIsDirty] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [savedToastVisible, setSavedToastVisible] = useState(false);
+  const [savedToastMode, setSavedToastMode] = useState<
+    "setup" | "updated" | null
+  >(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -64,6 +66,7 @@ export function AvailabilityWorkspace() {
   const bookingUrl = `creator.link/${handleSlug}`;
 
   const commitSave = (afterSave?: () => void) => {
+    const wasInitialSetup = !state.setupComplete;
     setBookingsState((prev) => ({
       ...prev,
       setupComplete: true,
@@ -77,8 +80,11 @@ export function AvailabilityWorkspace() {
     setIsSaving(true);
     window.setTimeout(() => {
       setIsSaving(false);
-      setSavedToastVisible(true);
-      window.setTimeout(() => setSavedToastVisible(false), 3500);
+      setSavedToastMode(wasInitialSetup ? "setup" : "updated");
+      window.setTimeout(
+        () => setSavedToastMode(null),
+        wasInitialSetup ? 5000 : 3500,
+      );
       afterSave?.();
     }, 250);
   };
@@ -152,7 +158,7 @@ export function AvailabilityWorkspace() {
               <Button
                 variant="primary"
                 size="md"
-                disabled={!isDirty || isSaving}
+                disabled={(state.setupComplete && !isDirty) || isSaving}
                 onClick={() => commitSave()}
               >
                 {isSaving
@@ -398,7 +404,7 @@ export function AvailabilityWorkspace() {
         )}
 
         {/* Floating Bottom-Right Booking Page Pill (Figma C40 / C25 / C26 / C27) */}
-        {!savedToastVisible && (
+        {!savedToastMode && (
           <div className="fixed bottom-5 right-6 z-30 hidden items-center gap-2.5 rounded-full border border-border-subtle bg-surface px-3.5 py-2 shadow-[var(--shadow-popover)] sm:flex">
             <GlobeIcon className="h-3.5 w-3.5 text-text-muted" />
             <div className="flex flex-col leading-tight">
@@ -421,11 +427,24 @@ export function AvailabilityWorkspace() {
         )}
 
         {/* Bottom-Center Green Toast (Figma C40b) */}
-        {savedToastVisible && (
+        {savedToastMode && (
           <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2">
-            <div className="flex items-center gap-2 rounded-full bg-success px-4 py-2 text-xs font-medium text-white shadow-[var(--shadow-popover)]">
+            <div className="flex items-center gap-3 rounded-full bg-success px-4 py-2 text-xs font-medium text-white shadow-[var(--shadow-popover)]">
               <CheckIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Availability saved · Your booked calls stay as they are</span>
+              <span>
+                {savedToastMode === "setup"
+                  ? "Hours & pricing saved · Bookings is now live"
+                  : "Availability saved · Your booked calls stay as they are"}
+              </span>
+              {savedToastMode === "setup" && (
+                <button
+                  type="button"
+                  onClick={() => router.push("/bookings")}
+                  className="font-semibold underline underline-offset-2 hover:opacity-90 cursor-pointer"
+                >
+                  Open Bookings →
+                </button>
+              )}
             </div>
           </div>
         )}

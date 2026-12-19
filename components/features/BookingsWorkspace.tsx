@@ -27,7 +27,6 @@ import {
 } from "@/lib/bookings-store";
 import { useCreatorProfile } from "@/lib/creator-profile";
 import { BookingRequestCard } from "./BookingRequestCard";
-import { BookingsIntroHero } from "./BookingsIntroHero";
 import { CallJoinDrawer } from "./CallJoinDrawer";
 import { DeclineRequestModal } from "./DeclineRequestModal";
 import { NextCallCard } from "./NextCallCard";
@@ -149,12 +148,36 @@ export function BookingsWorkspace() {
         <div className="flex flex-col gap-6">
           <PageHeader
             title="Bookings"
-            subtitle="Get booked for 1:1 calls by fans and brands."
+            subtitle="Manage 1:1 call requests from fans and brands, and your upcoming calls."
           />
-          <BookingsIntroHero
-            onSetupBookings={() => router.push("/bookings/availability")}
-            onSetHours={() => router.push("/bookings/availability")}
-          />
+          <Card padding="lg" className="flex flex-col items-start gap-3">
+            <Badge variant="neutral">Setup required</Badge>
+            <h2 className="heading-section">
+              Set your hours &amp; prices to unlock Bookings
+            </h2>
+            <p className="max-w-xl text-subtitle">
+              Your weekly availability and call rates aren&apos;t saved yet. Save
+              your hours and pricing to start managing fan and brand requests
+              and upcoming calls here.
+            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-2.5">
+              <Button
+                variant="primary"
+                size="md"
+                leftIcon={<CalendarIcon className="h-4 w-4" />}
+                onClick={() => router.push("/bookings/availability")}
+              >
+                Set hours &amp; prices
+              </Button>
+              <Button
+                variant="secondary"
+                size="md"
+                onClick={() => router.push("/studio")}
+              >
+                Back to Home
+              </Button>
+            </div>
+          </Card>
         </div>
       </DashboardShell>
     );

@@ -32,7 +32,7 @@ export default function WebsiteOnboardingPage() {
           onChangeFont={setFont}
           onComplete={() => {
             completeAuthOnboarding();
-            router.push("/bookings");
+            router.push("/studio");
           }}
           onSkip={() => {
             completeAuthOnboarding();

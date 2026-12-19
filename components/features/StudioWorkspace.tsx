@@ -10,7 +10,7 @@ import {
 } from "@/components/ui";
 import { DashboardShell, PageHeader, type NavItemId } from "@/components/layout";
 import { useBookingsState } from "@/lib/bookings-store";
-import { useCreatorProfile } from "@/lib/creator-profile";
+import { BookingsIntroHero } from "./BookingsIntroHero";
 
 const SECTION_META: Record<
   Exclude<NavItemId, "home" | "bookings">,
@@ -49,13 +49,11 @@ const SECTION_META: Record<
 function StudioHomeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const profile = useCreatorProfile();
   const bookings = useBookingsState();
 
   const rawSection = searchParams.get("section") as NavItemId | null;
   const activeNav: NavItemId =
     rawSection && rawSection !== "bookings" ? rawSection : "home";
-  const firstName = profile?.firstName?.trim() || "Aanya";
 
   if (activeNav !== "home") {
     const meta = SECTION_META[activeNav];
@@ -95,23 +93,31 @@ function StudioHomeContent() {
 
   return (
     <DashboardShell activeNav="home">
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-6 pb-10">
         <PageHeader
-          title={`Good afternoon, ${firstName}`}
-          subtitle="Here's what's happening with your page today."
+          title="Bookings"
+          subtitle="Get booked for 1:1 calls by fans and brands."
           actions={
-            <Button
-              variant="secondary"
-              size="md"
-              leftIcon={<CalendarIcon className="h-4 w-4" />}
-              onClick={() => router.push("/bookings")}
-            >
-              {bookings.setupComplete ? "View Bookings" : "Set up bookings"}
-            </Button>
+            bookings.setupComplete ? (
+              <Button
+                variant="secondary"
+                size="md"
+                leftIcon={<CalendarIcon className="h-4 w-4" />}
+                onClick={() => router.push("/bookings")}
+              >
+                View Bookings
+              </Button>
+            ) : undefined
           }
         />
 
-        {/* Skeleton Overview Grid matching Figma C51 / C51b */}
+        <BookingsIntroHero
+          setupComplete={bookings.setupComplete}
+          onSetupBookings={() => router.push("/bookings/availability")}
+          onSetHours={() => router.push("/bookings/availability")}
+        />
+
+        {/* Overview Summary below the always-visible Bookings Hero */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Card padding="md" className="flex flex-col gap-2">
             <span className="text-xs text-text-muted">Needs your response</span>
@@ -142,20 +148,26 @@ function StudioHomeContent() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Card padding="lg" className="flex flex-col justify-between gap-4">
             <div className="flex flex-col gap-1.5">
-              <h2 className="heading-section">1:1 Bookings &amp; Availability</h2>
+              <h2 className="heading-section">Requests &amp; Upcoming calls</h2>
               <p className="text-subtitle">
                 {bookings.setupComplete
                   ? `You have ${bookings.requests.length} pending requests and ${bookings.upcomingCalls.length} upcoming calls.`
-                  : "Set your weekly hours and call pricing so fans and brands can book time with you."}
+                  : "Save your hours and pricing first, then review fan and brand call requests in Bookings."}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <Button
                 variant="primary"
                 size="md"
-                onClick={() => router.push("/bookings")}
+                onClick={() =>
+                  router.push(
+                    bookings.setupComplete
+                      ? "/bookings"
+                      : "/bookings/availability",
+                  )
+                }
               >
-                {bookings.setupComplete ? "Open Bookings" : "Set up bookings"}
+                {bookings.setupComplete ? "Open Bookings" : "Set hours & prices"}
               </Button>
               <Button
                 variant="secondary"
